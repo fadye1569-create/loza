@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>New Year 2027 Surprise ✨ | Fady & Marina</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal for smooth rounded Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#080c16',
+                            900: '#0d1321',
+                            800: '#161f36',
+                            700: '#1f2b49',
+                        },
+                        rosegold: {
+                            300: '#f1cfc4',
+                            400: '#e5b3a3',
+                            500: '#d49a89',
+                        },
+                        blush: {
+                            200: '#fce7f0',
+                            300: '#f7d6e0',
+                            400: '#f2b8cb',
+                        },
+                        champagne: {
+                            300: '#f9e7b8',
+                            400: '#f3d58d',
+                            500: '#e5be63',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background: radial-gradient(circle at top center, #1a243f 0%, #0d1321 55%, #080c16 100%);
+            color: #ffffff;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Background twinkling stars & floating gold sparkles canvas */
+        #sparkles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            will-change: transform;
+        }
+
+        /* Glassmorphism card with rose-gold border (lighter blur for zero lag) */
+        .glass-card {
+            background: rgba(22, 31, 54, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(229, 179, 163, 0.30);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(247, 214, 224, 0.14);
+        }
+
+        /* Polaroid frame for photos */
+        .polaroid-frame {
+            background: #fffaf8;
+            padding: 9px 9px 22px 9px;
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            will-change: transform;
+        }
+        .polaroid-frame:hover {
+            transform: translateY(-3px) rotate(0deg) !important;
+            box-shadow: 0 14px 32px rgba(243, 213, 141, 0.28);
+        }
+
+        /* Wrong password shake animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            18%, 54%, 90% { transform: translateX(-9px); }
+            36%, 72% { transform: translateX(9px); }
+        }
+        .shake {
+            animation: shake 0.48s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Smooth slide entrance */
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .slide-enter {
+            animation: slideFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+
+        /* Soft heartbeat pulse */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .soft-pulse {
+            animation: softPulse 2.2s ease-in-out infinite;
+        }
+
+        /* Gradient text */
+        .text-gold-rose {
+            background: linear-gradient(135deg, #ffffff 0%, #f7d6e0 42%, #f3d58d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom sleek scrollbar for captions */
+        .caption-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .caption-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .caption-scroll::-webkit-scrollbar-thumb {
+            background: rgba(229, 179, 163, 0.5);
+            border-radius: 10px;
+        }
+
+        /* Progress indicator dots */
+        .dot {
+            transition: all 0.25s ease;
+        }
+        .dot.active {
+            width: 18px;
+            background: linear-gradient(90deg, #f7d6e0, #f3d58d);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-rosegold-400/30 selection:text-white">
+
+    <!-- Background Music (song.mp3 with loop) -->
+    <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+
+    <!-- Background Canvas for Twinkling Stars & Sparkles/Hearts -->
+    <canvas id="sparkles-canvas"></canvas>
+
+    <!-- =====================================================
+         PASSWORD LOCK SCREEN
+         ===================================================== -->
+    <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-b from-navy-950/95 via-navy-900/95 to-navy-800/95 backdrop-blur-sm transition-all duration-700 ease-out">
+        <div class="glass-card w-full max-w-md rounded-3xl p-7 sm:p-9 text-center relative overflow-hidden">
+            <!-- Decorative ambient glows -->
+            <div class="absolute -top-14 -right-14 w-36 h-36 bg-blush-300/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-14 -left-14 w-40 h-40 bg-champagne-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="text-5xl mb-3 soft-pulse inline-block" aria-hidden="true">✨💗🎄</div>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-gold-rose leading-snug mb-2" dir="ltr">
+                2027 With my love
+            </h1>
+            <p class="text-blush-300 text-sm sm:text-base font-medium mb-6">
+                للوزه حجي..... كل سنه وانتي معايا دايما يا حبيبتي 🫂💗
+            </p>
+
+            <form id="unlock-form" class="space-y-4" onsubmit="handleUnlock(event)">
+                <div class="space-y-2">
+                    <label for="password-input" class="block text-xs sm:text-sm text-champagne-300 font-semibold">
+                        اكتبي تاريخنا المميز عشان تفتحي المفاجأة 💌
+                    </label>
+                    <input
+                        type="text"
+                        id="password-input"
+                        inputmode="text"
+                        autocomplete="off"
+                        placeholder="DD/M/YYYY"
+                        dir="ltr"
+                        class="w-full px-5 py-4 rounded-2xl bg-navy-950/75 border border-rosegold-400/40 text-white placeholder-rosegold-300/45 text-center text-lg tracking-widest focus:outline-none focus:border-champagne-400 focus:ring-2 focus:ring-champagne-400/30 transition-all"
+                    >
+                </div>
+
+                <p id="error-message" class="text-blush-300 text-sm font-semibold min-h-[22px] opacity-0 transition-opacity duration-300">
+                    التاريخ غلط يا لوووزه.. فكري في أحلى يوم لينا! 💗
+                </p>
+
+                <button
+                    type="submit"
+                    class="w-full py-4 rounded-2xl bg-gradient-to-l from-rosegold-400 via-blush-300 to-champagne-400 text-navy-950 font-extrabold text-base sm:text-lg shadow-lg shadow-rosegold-400/25 hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer"
+                >
+                    افتحي الذكريات ✨
+                </button>
+            </form>
+
+            <p class="text-xs text-white/45 mt-6 font-tajawal">
+                Made with all my love • Fady & Marina • 2027
+            </p>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         MAIN UNLOCKED WEB APP (22 SLIDES CAROUSEL)
+         ===================================================== -->
+    <div id="main-app" class="relative z-10 hidden min-h-screen flex flex-col max-w-2xl mx-auto w-full px-4 py-5 sm:py-7">
+
+        <!-- Header -->
+        <header class="text-center mb-5">
+            <h1 class="text-xl sm:text-3xl font-extrabold text-gold-rose tracking-wide leading-tight mb-2" dir="ltr">
+                The best memories we've made 💗🫂
+            </h1>
+            <p class="text-blush-200/90 text-xs sm:text-sm font-medium leading-relaxed max-w-md mx-auto" dir="ltr">
+                2027 is here, and we're still together. And we will always stay together 💗
+            </p>
+        </header>
+
+        <!-- Slide Counter & Progress Dots -->
+        <div id="progress-section" class="mb-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs sm:text-sm px-1">
+                <span id="slide-counter" class="font-bold text-champagne-400 bg-navy-800/80 border border-rosegold-400/30 px-3 py-1 rounded-full" dir="ltr">
+                    1 / 22
+                </span>
+                <span class="text-blush-300 font-semibold" dir="ltr">
+                    From FlFl to Loza 💗
+                </span>
+            </div>
+
+            <!-- Progress indicator dots (22 dots) -->
+            <div id="dots-container" class="flex items-center justify-center gap-1.5 flex-wrap px-2" dir="ltr">
+                <!-- Dots populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Slide Container (Swipeable) -->
+        <main id="slide-container" class="flex-1 flex flex-col justify-center touch-pan-y">
+            <!-- Current slide rendered here -->
+        </main>
+
+        <!-- Navigation Buttons -->
+        <footer id="nav-controls" class="mt-5 flex items-center justify-between gap-3">
+            <button
+                id="prev-btn"
+                onclick="changeSlide(-1)"
+                class="flex-1 py-3.5 px-4 rounded-2xl glass-card text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-navy-700/70 active:scale-95 transition-all disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+            >
+                <span>→</span>
+                <span>اللي فات</span>
+            </button>
+
+            <button
+                id="next-btn"
+                onclick="handleNextClick()"
+                class="flex-1 py-3.5 px-4 rounded-2xl bg-gradient-to-l from-rosegold-400 via-blush-300 to-champagne-400 text-navy-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-rosegold-400/20 hover:brightness-105 active:scale-95 transition-all cursor-pointer"
+            >
+                <span id="next-btn-text">اللي بعده</span>
+                <span id="next-btn-icon">←</span>
+            </button>
+        </footer>
+
+        <p class="text-center text-xs text-white/40 mt-4">
+            اسحبي الشاشة يمين أو شمال للتنقل بين الذكريات 💫
+        </p>
+    </div>
+
+    <!-- Floating Music Toggle Button -->
+    <button
+        id="music-toggle"
+        onclick="toggleMusic()"
+        class="hidden fixed bottom-5 left-5 z-40 px-3.5 py-2.5 rounded-full glass-card text-champagne-300 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg hover:bg-navy-700/80 active:scale-95 transition-all cursor-pointer"
+        aria-label="تشغيل أو إيقاف الأغنية"
+    >
+        <span id="music-icon">🎵</span>
+        <span id="music-label">إيقاف</span>
+    </button>
+
+    <script>
+        /**
+         * Complete 22 Slides Data with exact filenames and Arabic captions
+         */
+        const slidesData = [
+            {
+                id: 1,
+                images: ["189920.jpg", "189921.jpg"],
+                caption: `اول قعده مع اللوزه واول سهره واطول سهره لما كنا قاعدين سوا انا و حبيبتي وبنضحك ونهزر وطلعت نتصور وبعدين ميرنا ماجد قالتلنا تعالو العبو معانا وروحنا وبعد مخلصو فضلنا انا واللوزه قاعدين لوحدنا لحد 6 ونص الصبح نهزر ونضحك ونكلم محدش فينا كان عايز يقوم وساعتها انا عمري منسي كنت مبسوط قد اي وطاير قد اي من الفرحه عشان كنت قاعد معاكي بس يا مارينا لووووووزتي اجمل بدايه 6 ساعات مع اللووووزه والمؤتمر عمره ميتنسي ب القلل بالاكل بالعصير اللي حاسبتي عليه اول سهره وقعده مع اللوزه 17/8/2026`
+            },
+            {
+                id: 2,
+                images: ["189919.jpg", "189918.jpg"],
+                caption: `25/8/2026 اول اول ديت واوووول خروووجه مع اجمل حد في الدنيا واحسن حد ف الكون واكتر حد بحبه في الدنياااا كلهااااا لووووزه فاكر اليوم بتفاصيله من اول مركبنا لحد الكنيسه بعدين جبنا كبده ورجعنا ع كنيسه واكلنا وبعدين طلعنا نتمشي ع بحر وووصلنا لحسن وشربنا من عنده وروحنا متاخر اليوووم ده 10.15 كده الهوي اليوم ده كان فيه كميه مشاعر وكنت مبسوط اوي اوي يا مارينا وانتي كنتي مبسوطه اووووي انا كنت ببقي في قمه الانبساط وانا شايفك بتضحكي ومبسوطه معايا ده بعد م كل واحد عبر للتاني عن مشاعره يوم 19/8/2026 عشان انا فعلا بحبك يا مارينا وكنت بحبك من زمان من 2 ث وكانت فعلا مشاعر حقيقيه فضلت معايا لحد دلوقتي وهتفضل موجوده لحد اخر العمر I love you lozaaaa`
+            },
+            {
+                id: 3,
+                images: ["189916.jpg", "189915.jpg"],
+                caption: `يووووم الكنسسسسس انا والللوزه وكنا قايلين عايزين نتصور وسبحان الله قالولنا اكنسو سوا وكنسنا وانتي عملتيلي فيها بتعرفي تكنسي انتي كنتي بتعرفي تكنسي فعلا بس انا كنت بحب اتفزلك وكده عشان اهزر معاكي بصراحه هنستعبط ولا اي واتصورنا احلي واجمل صور مع اللوزه\nلااااف يوووو يا حبيبتي`
+            },
+            {
+                id: 4,
+                images: ["189917.jpg"],
+                caption: `4/9/2026 يوووم الجرابات والهديه يا حبيبتي عمري منسي انك نزلتي مخصوص وتلفي عشان تجيبيلي الجرابات ومفاجاه وجرابات كتير واسكرينه كمان انا كنت في قمه الدهشه يا مارينا كنتي كل مدي بتثبتيلي اكتر واكتر حبك ليا وكنتي بتحبي تعبري بطريقتك الجميله اللي مفيش زيها ويلا ننزلو يومها نزلنا عند جليم ورجعنا نتمشي وقولتيلي نقعد هنا وشوف الهديه ساعتها انا انبهرت انبهار حرفيا وكنت مبسوط اوي اوي يا مارينا بجد وشكلك يا مارينا كان زي القمر في الصوره الصوره دي انا بحبها جدااااا شكلك تحفه يا حبيبتي والشمس في عينيكي ووشك بامانه يا مارينا انا بحبك وكملنا مشي لمحمد نجيب ومشينا جوه وبعدين اتمشينا وروحنا انا اللوزه\nانا جمبك يا حبيبتي طول العمر`
+            },
+            {
+                id: 5,
+                images: ["189914.jpg", "189913.jpg", "189912.jpg"],
+                caption: `طبعا اليوم ده كنا نازلين فيه سوا من غير حاجه وروحنا نتمشي انا واللوزه واليوم ده طبعا فاكره وفاكر لما كنتي بتقولي الصور مش عجباني وانا كنت عايز اقولك انك زي القمر وزي العسل وانتي اجمل واحلي واحده ف الكون وشكلك فيهم زي زي القمر يا حبيبتي\nبوووحبك`
+            },
+            {
+                id: 6,
+                images: ["189911.jpg"],
+                caption: `طبعا دي كانت خروجه العسل وكانت بعد الكورس وانا مستني اللوزه عشان نروح نتمشي ونخرج سوا حبيبتي فاكره طبعا لما كنا عايزين نتصور واتصورنا عادي قدام المحل مش مهم و كان يوم زي زي العسل يا حبيبتي`
+            },
+            {
+                id: 7,
+                images: ["189910.jpg"],
+                caption: `دي كانت خروجه سان يا حبييتي ودخلنا نشوف فيها هدوم وجبت مع اللوزه التيشرت البني وروحت بدلته بس بس جبناه سوا ومشينا حوالين سان ورجعنا وتقريبا كان يوم جمعه يا حبيبتي او اتنين بس انا عايز اقولك ان انا بحبك اوي وبحب اوي المشي معاكي يا مارينا اووي اكتر حد والوحيد اللي حبيت معاه المشي`
+            },
+            {
+                id: 8,
+                images: ["189907.jpg", "189909.jpg", "189908.jpg"],
+                caption: `اليوم ده كان خروجه اول الطقم الجديد يا لوووزه ولبسناه سوا واليوم ده انا فاكر قد اي كنت شايفك مبسوطه وفرحانه في المواصلات وطبعا صور المواصلات دي عمرها متتنسي ولا هتتنسي يا حبيبتي اليوم ده كان تحفه التحفه واتصورنا تحت نور اصفر بمناسبه النور الاصفر انا عمري عمري عمري منسي رياكشن وشي لما كنا عند حسن في اول خروجه والنور كان ف وشك انا عمري منسي رياكشن وشي وانا شايف اجمل واحده في الكون معايا واكتر حد بحبه في الدنيا معايا كان شكلك تحفه التحفه يا مارينا بجد ببببببحببببك`
+            },
+            {
+                id: 9,
+                images: ["189826.jpg", "189825.jpg"],
+                caption: `من اجممممل الاياام يا ماريناااا يوم كورس برضو وروحنا قعدنا ع بحر والمنديل واتباست عشان منديل في الاخر والووورده اجمل اجمل ورده ل حبيبتي مارينا عقبااال مجبلك احلي واجمل بوكيه ورد في الدنيا يا عمري`
+            },
+            {
+                id: 10,
+                images: ["189824.jpg", "189821.jpg"],
+                caption: `طبعا اول واحده ام كاب ابيض جيت سلمت علي اللوزه قبل محش العسكريه ووقفنا وسندوتشات وهتاكل يا فادي وكان دلع الدلع بامانه وكان تحفههههه وتاني واحده كان بعد العسكريه بتاعتي وكنتي مستنياني امتحن عشان نقعد وحديقه الحيوان واستنتيني كتير يا حبيبتي وقعدنا احلي ساعتين مع بعض وفي الاخر طلعنا نجري طبعا عارفين ليه مش هكلم طب استني اربط الرباط لا انا معرفكش انت مين واجري يفادي تعملي فيا انا كده يا مارينا بس ثانيه ثانيه عمري عمري عمري منسي لما قعدتي ساعه ونص في الكليه عشان بس تشوفيني ربع ساعه يا مارينا عمري منسي احيه انا كنت عايز اضرب العقيد بالجزمه بامانه وكنتي قاعده لوحدك يا حبيبتي انا مش ناسي انا بحبك اوي اوي اوي ايا ماريناااا بامانه ربنا`
+            },
+            {
+                id: 11,
+                images: ["189823.jpg"],
+                caption: `اااه اليوم الحلوه ده لما كانت اللوزه طالعه من الامتحان متعكننه ومضايقه بسبب الامتحان بس انا كنت عاملها مفاجاه وكنت هاجي بس قالتلي متيجي وكده ف انا ضعفت وبوظت المفاجاه وقولتلها انا كده كده جاي وحضرت السكشن واستنيتها ونزلت بالموووف اللي بحبببببه اووي وكانت زي القمر بيه وطلعنا اتمشينا حوالين الكليه بعدين ركبنا وكنت عايز ابقي جمبك ومعاكي واقولك فداكي الدرجات انتي اشطر اشطر اشطر بنت في الدنيا كلها مفيش في شطارتك وحلاوتك ومجهود الجميل كنت عايز اقولك انا فخور بيكي في كل الحالات مهما اي الدرجه`
+            },
+            {
+                id: 12,
+                images: ["189822.jpg"],
+                caption: `قعدة مارمينا والتوكتوك`
+            },
+            {
+                id: 13,
+                images: ["photo_22.jpg"],
+                caption: `اااهوالخروجه والقعده الجميله لما خلصناااا الكورس وروحنا ع بحر تقريبا تقريبا دي كانت اول قعده في الجنب اللي عكس المراويح وقولنا هنكررها وفعلا كررناها وقعدنا يا حبيبتي الصوره دي انا بحب شكلك فيها قوي قوي وشكلك فيها تحفه التحفه يا مارينا قمر القمر بامانه`
+            },
+            {
+                id: 14,
+                images: ["photo_23.jpg", "photo_24.jpg"],
+                caption: `وطبعا دي لما كنا رايحين الكورس برضو وقولتيلي تيجي ننزل نتمشي لحد الكورس ع بحر ونتصور وانا قولت طبعا يلا بينا ونزلنا يا حبيبتي واتصورنا عند البحر و دي صوره البحر اللي انتي كنتي عايزه نجيب فيها البحر بامانه انا فاكر طبعا اه صح انا بحبك متنسيش خليكي فاكره دايما ان فادي هنا بيحبني دايما وعلطووول الصوره اللي بعديها دي طبعا كانت كورس برضو بس كانت قريبه من العسكريه انا فاكر عشان انتي قلعتيني الكاب اليوم ده ولبستيه وانا كنت اقرع ينفع كده انا هقول ل ماما تزعقلك اوكيتو ولا مش اوكيتو\nانا بحبك`
+            },
+            {
+                id: 15,
+                images: ["photo_25.jpg"],
+                caption: `ده يلهووووووي من احلي القعدات تحت الاشجااار والقطط الجميله والجري و يلهوي قطه يلهوي والقطه اللي ب عين واحده وهي لازقه فينا لا كانت مستفزه بصراحه كان عندك حق بس مش ده تقريبا يوم لما اتمرجحنا احنا اتمرجحنا تقريبا ف صوره القميص الازرق مش مهم المهم ان انا بحبك ولسه هنا يا حبيبتي ومبسووووط اوي انك معايا يا مارينا وهتفضلي معايااا داااايما يا حبيبيتي`
+            },
+            {
+                id: 16,
+                images: ["photo_26.jpg"],
+                caption: `اول يووووم كورس يا حبيبتي في ال icpc واللي روحناه سوا وكمان عمال يبرطم ويرط وكنا عمالين نضحك وهو بيشرح بعد خلعنا طبعا عندنا انجلش اهم اهم وروحنا هنا 5.30 كده بعدين اليوم ده ركبنا بدري مشروع سريع فلكي عشان مكانش فيه وقت كان عندنا كويييز يا لوووزه وطبعا احنا افتكرنا كده فلكي سريع واتصورنا هناك صح عند ميدان الجندي بس مش معايا يا لوووزه\nاييي لااااف يووووو لوووزيتو`
+            },
+            {
+                id: 17,
+                images: ["photo_27.jpg"],
+                caption: `خروووووووجه خروووجه الاجتماع من اجمل اجمل اجمل الخروجات بتاعتنا بعد الكليه بتاعتك بعد الامتحان وروحنا البنك الاول طبعا بس المكنه بايظه فادي انا معييش الفيزا احيه امال اي اللي جايبنا وطلعت معانا وبعدين روحنا ركبنا وجبما طفح البركه وبعدين قعدناااا سوااااا عند الصخر احيه اليوم ده مبطلناش ضحك قعدنا نضحك للصبح يا حبيبتي حقيقي للصبح وتغني السأسئينه كان شكلك عسل اوي يا مارينا وانتي بتغني علفكره\nبحبك`
+            },
+            {
+                id: 18,
+                images: ["photo_28.jpg"],
+                caption: `ما بعد العسكرررريه اخر يوووووم عسكريييه وكان اسبوع ضغط مع ميد وتسليم بحث العسكرييييه احيه يا مارينا انا الاسبوع ده كنت فخور بيه فخر بيكي بامانه مش بهزر كنت مبسوط اوي بكل مجهود بتعمليه وكل حاجه ومبتناميش حرفيا انتي اشطر اشطر واجدع واحسن حد يتحط تحت اي ظرف ويعمل اللي عليه لا وكمان زياده اليوم ده طبعا قعدنا انا والللوزه في الحديقه حبيبتنا وكان يوم زي العسل كل خروجه من خروجتنا جميله وزي العسل يا حبيبتي وكان تيشرت المدارس ده عسل عسل عليكي بامانه`
+            },
+            {
+                id: 19,
+                images: ["photo_29.jpg"],
+                caption: `ونيجي بقي بقي لاجمل اجمل اجمل خروجه خرجناها سوا يا حبيبتي واكتر خروجه قعدنا فيها سوا من ضحك وهزار وكلام وقطط ومن هنا ل هنا ونجري ونتصور احلي خروجه ف الحياه واكتر وقت انبسط فيه معاكي يا مارينا اجمل 10 ساعات والرقم اللي محصلش اللي عملناه سوا حقيقي اجمل اجمل يوم يا مارينا هو اجمل يوم عشان قعدنا سوا اكتر يا حبيبتي وقعدنا برحتنا لكن كل الخروجات كلها اجمل من بعض كلها حرفيا كلها اجمل من بعض لكن دي اكتر وقت قعدنا فيه سوا يا حبيبتي وكنت مبسوط اوي يا مارينا كنت مبسوووووط جدااا الجدا يا حبيبتي عمري عمري منسي اليوم ده وهيفضل اجمل واحسن واحلي وقت وذكري عدت عليا وهفضل افتكرها طول العمري لاااف يووووو اليوووو`
+            },
+            {
+                id: 20,
+                images: ["photo_30.jpg"],
+                caption: `وهل يخفي القمر وهو شايف القمر نفسه لابسه اشيك اشيك حاجه عندك وانتي طالعه من الكورس عمري منسي قلبي دق ازاي ساعتها وانا شايفك جايه عليا قولتهالك وهقولهالك مره ومليون مارينا بسم الصليب عليكي شكلك زي القمر انتي زي القمر في كل حاجه ودايما زي القمر بس الشياكه واللبس احيه احيه شكلك تحفه يا حبيبتي ولما قعدنا عند حسن وقولتيلي تعالي اصورك مش هنسي ابدا ابدا يا مارينا عمري منسي اي لحظه ببقي معاكي فيها ابدا ابدا وانا ازاي مبسوط وطاير من الفرحه ومشيتك جمبي وكل حاجه بتعمليها عشاني وبتسمعيني وكل حاجه واكلم يا فادي واحكيلي انا بحبك اوي يا مارينا مهما قولتلك بحبك من هنا لبكره مش هعرف اعبرلك انا بحبك قد اي وقد اي فعلا انا شايفك الدنيا وشايفك كل حاجه في الدنيا وهدفي ودنيتي\nانا بحبببك اوي اوي اوي اوي`
+            },
+            {
+                id: 21,
+                images: ["photo_31.jpg", "photo_32.jpg", "photo_33.jpg", "photo_34.jpg", "photo_35.jpg"],
+                caption: `كنت محتار احط انه صوره منهم صور المشروع اللي بنحبها ولا الصوره اللي انتي بتحبيها بتاعه المؤتمر ولا الصورتين بتوع استيكر الواتس اللي كنا بنام بعديها ولا اكتر صوره بحبهالك والشمس زي العسل ف وشك ف حطيتهم كلهم 
+مارينا انا محظوظ حظ مش طبيعي انك في حياتي محظوظ ان انا كسبتك وبقيت مميز عندك وفرحان اوي يا مارينا وانا بميزك عن الكل مبسوط انك خدتي قلبي كله ليكي انا ممتن جدا جدا جدا  لكل لحظه وانا معاكي فيها يا حبيبتي مبسوط اني بخليكي مبسوطه دايما وفرحانه دايما وانا قاعد يا مارينا قاعد علي قلبك مش هتحرك ابدا مهما اي حصل هتلاقيني موجودلك موجودلك انتي وبس يا مارينا في اي وقت حرفيا هتلاقيني موجودلك ومعاكي وجمبك عشان انا بحبك وكل يوم بحبك عن اليوم اللي قبله....مسوووط اوي يا مارينا ان احنا داخلين السنه جديده سوا ومكملين سوا وطالع من السنه دي كسبان احسن واكبر هديه ربنا ادهالي ومبسوط فوق الوصف يا مارينا انتي اكتر حد بحبه في الدنيا يا مارينا ومش محتاج حاجه من الدنيا غير انه يبقي معايا وانا افضل معاه دايما جمبه..انتي حبيبتي وصحبتي واختي وكل حاجه يا مارينا اول حد بجري عليه اقوله اي اللي حصل وعملت اي وهعمل اي وبحب اوي يا مارينا ان احنا نفكر سوا ولو في قرار بناخده سوا ونفكر انا ممتن لكل لحظه يا مارينا تاني كنت معاكي فيها وان انا بكلمك بجد بشكر ربنا انه مديني احسن واحن واجمل شخص في الدنيا احسن حد بيسمع احسن حد بيكلم احسن حد بيطبطب احسن حد في العالم الونس حجي انا بحبك اوي اوي يا مارينا مهما اكلمت ومهما كتبت ومهما عملت مش هعرف اوصفلك ان بحبك قد اي واكتر حد بحبه في الدنيا هو انتي يا مارينا وانتي اغلي اغلي شخص في العالم كلللله كلللله اللي مستعد اعمل عشانها ومعاها اي حاجه عشان خاطر بس اشوفها ومبسوط وفرحانه وبتضحك مبسوط اوي اوي يا مارينا اني بخليكي مبسوطه وفرحانه عايزك تطمني يا حبيبتي ان انتي هتصحي علطول هتلاقيني موجود وبكلمك علطول وعمر عمر عمر محبي ليكي هيتاثر ولا هيقل مهما عدت الايام مهما اي حصل انا هفضل احبك دايما وطول طول العمر عشان انا بحبك بمعني الكلمه حقيقي بقولها من كل قلبي بامانه... كل خروجه كل قعده كل يوم اكلمنا فيه انا مبسوط جدا جدا ب كل دقيقه عدت ومبسوط بكل الوقت والثواني اللي جايه حرفيا هقضيها مع اللوزه وبس ممتنننن اوووي لكل ثانيه بكلم معاكي فيها يا لوزتي سنه جميله اوي اوي اوي اوي  يا اميرتي عباره عن ٦ شهور السنه ابتدت يوم 17/6 وخلصت يوم 31 مبسووووط اوي اووي يا مارينا بجد ومبسوط ان انا بحبك وبقدملك كل المشاعر اللي تستاهليها وتستاهلي اكتر منها بكتير اقدمهالك وهفضل اقدملك طول العمر عشان انتي فعلا يا مارينا تستاهلي اكتر من كده وانا بحبك من جوه جوه جوه جوه قلبي يا مارينا كل السنين الجايه مع بعض يا حبيبتي و دايما مع بعض عقبال مليون سنه تعدي يا لوزه واحنا مع بعض سوا فلفوله لوزه و لوزه فلفول لاااخر العمر اوقات بتعدي يا حبيبتي بنكون زعلانين بس الاهم ان مفيش حد بيسيب التاني زعلان وبيصالحه مفيش حاجه اسمها ذل مفيش حاجه اسمها انت الغلط بتبسط اوي يا مارينا واحنا بنصالح بعض ومفيش حد بينيم التاني زعلان ولا بيسيبه دقيقه حتي زعلان ده حتي كفايا سؤال انت زعلان يا حبيبي انتي زعلانه يا حبيبتي كميه خوف علي مشاعر اللي قدامه وانه بيخاف علي مشاعره اكتر مبيخاف علي مشاعر نفسه بحب اوي طريقه المصالحه بتاعتنا اوي يا مارينا جدااااا بحبهااااا اوووي اوووي اووي ....اوقات صعبه بنعديها سوا يا حبيبتي ولسه هنعدي اصعب واصعب اللي فات ده ولا حاجه لسه الصعب كله جي بس لما ييجي مش هيلاقي غير 2 في وشه واقفين جمب بعض انا وانتي يا مارينا هتلاقيني جمبك في اي موقف في صعب وهتلاقيني جمبك في كل حاجه حرفيا من اتفه حاجه ل اصعب حاجه هتلاقيني جمبك انا بحبك اوي اوي اوي يا مارينا ومبسوط فوق فوق ما تتخيلي ان انا داخل السنه الجديده معايا اطييييب واجممل وارووووع شخص في الدنيا مارينا هاني حبيبتي اكتر حد بحبه في الدنيا ولو طلب عينيا ادهمله انا لو ينفع اديكي قلبي وينفع اعيش معاكي  هديهولك بامانه 
+سنه جميله علينا يا حبيبتي سنه عدت بكل ذكرياتها الجميله التحفه الجميله لينا ذكري في كل مكان ليا ذكري في كل حته في كل شارع حرفيا لفينا في كل مكان سوا مبسوووط اوي يا مارينا بجد مبسوط بكتب الرساله وانا في قمه الانبساط وكميه مشاعر جوايا حب وامتنان وتمييز وراحه ايوه انتي مكان راحتي يا مارينا زي منا مكان راحتك بالظبط السنين الجايه كلها جايه يا مارينا وهنعمل ذكريات اجمل واحلي من تاني سوا وهنعيد كل حاجه سوا تاني عقباااال سنين العمر كله واحنا سوا يا حبيبتي وجمب بعض وربنا يخليكي ليا دايما يارب ويحافظ عليكي علي جمالك وعلي عيونك الحلوين وشعرك الحلو وملامح وشك التحفه اللي بحبها وروحك اللي مفيش اجمل منها وقلبك الابيض عقبال العمر كله يا حبيبتي واحنا سوا 🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂
+Happy new year with my partner and my love my home my wife my Princess my soul my everything andddddd my whole lifeeeeeeeee 🫂🫂🫂👩‍❤️‍💋‍👨👩‍❤️‍💋‍👨`
+            },
+            {
+                id: 22,
+                isFinaleCard: true,
+                arabicMessage: `انتي مستنيه نهايه ولا اي مفيش نهايه انا قاعد علي قلبك مش متحرك يلا ابت تعالي ع الواتس احنا هنستعبط ولا اي ده انا هعجنك`,
+                englishMessage: `A new year, and always together I love you babbbbbbbyyyyy always and forever🫂🫂🫂`
+            }
+        ];
+
+        let currentIndex = 0;
+        const validPasswords = ["19/8/2026", "19/08/2026", "19-8-2026", "19-08-2026"];
+        const bgMusic = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        const musicLabel = document.getElementById('music-label');
+
+        function toggleMusic() {
+            if (!bgMusic) return;
+            if (bgMusic.paused) {
+                bgMusic.play().then(() => {
+                    musicIcon.textContent = '🎵';
+                    musicLabel.textContent = 'إيقاف';
+                }).catch(() => {});
+            } else {
+                bgMusic.pause();
+                musicIcon.textContent = '🔇';
+                musicLabel.textContent = 'تشغيل';
+            }
+        }
+
+        /**
+         * Build progress indicator dots
+         */
+        function buildDots() {
+            const dotsContainer = document.getElementById('dots-container');
+            dotsContainer.innerHTML = slidesData.map((s, i) => `
+                <button
+                    onclick="goToSlide(${i})"
+                    aria-label="Go to slide ${s.id}"
+                    class="dot h-2 rounded-full cursor-pointer ${i === currentIndex ? 'active' : 'w-2 bg-white/25 hover:bg-rosegold-300/60'}"
+                ></button>
+            `).join('');
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < slidesData.length) {
+                currentIndex = index;
+                renderSlide();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        /**
+         * Handle next button click (on slide 22 triggers celebration)
+         */
+        function handleNextClick() {
+            if (currentIndex === slidesData.length - 1) {
+                triggerCelebration();
+            } else {
+                changeSlide(1);
+            }
+        }
+
+        /**
+         * Handle password unlock
+         */
+        function handleUnlock(e) {
+            e.preventDefault();
+            const input = document.getElementById('password-input');
+            const errorMsg = document.getElementById('error-message');
+            const lockCard = document.querySelector('#lock-screen .glass-card');
+            const val = input.value.trim();
+
+            if (validPasswords.includes(val)) {
+                errorMsg.classList.add('opacity-0');
+                const lockScreen = document.getElementById('lock-screen');
+                const mainApp = document.getElementById('main-app');
+
+                // Start song.mp3 immediately inside user gesture (works on iPhone Safari)
+                if (bgMusic) {
+                    bgMusic.play().then(() => {
+                        musicIcon.textContent = '🎵';
+                        musicLabel.textContent = 'إيقاف';
+                    }).catch(() => {
+                        musicIcon.textContent = '🔇';
+                        musicLabel.textContent = 'تشغيل';
+                    });
+                }
+
+                triggerCelebration();
+
+                lockScreen.style.opacity = '0';
+                lockScreen.style.transform = 'scale(1.03)';
+                setTimeout(() => {
+                    lockScreen.classList.add('hidden');
+                    mainApp.classList.remove('hidden');
+                    musicToggle.classList.remove('hidden');
+                    buildDots();
+                    renderSlide();
+                }, 620);
+            } else {
+                errorMsg.classList.remove('opacity-0');
+                lockCard.classList.remove('shake');
+                void lockCard.offsetWidth;
+                lockCard.classList.add('shake');
+                input.focus();
+            }
+        }
+
+        /**
+         * Change slide forward/backward
+         */
+        function changeSlide(direction) {
+            const next = currentIndex + direction;
+            if (next >= 0 && next < slidesData.length) {
+                currentIndex = next;
+                renderSlide();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        /**
+         * Replay from slide 1 with hearts celebration
+         */
+        function replayMemories() {
+            currentIndex = 0;
+            renderSlide();
+            triggerCelebration();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Render current slide
+         */
+        function renderSlide() {
+            const container = document.getElementById('slide-container');
+            const counter = document.getElementById('slide-counter');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const nextBtnText = document.getElementById('next-btn-text');
+            const nextBtnIcon = document.getElementById('next-btn-icon');
+
+            const slide = slidesData[currentIndex];
+            const isSlide21 = slide.id === 21;
+            const isLastSlide = currentIndex === slidesData.length - 1;
+
+            // Update counter & dots
+            counter.textContent = `${slide.id} / ${slidesData.length}`;
+            buildDots();
+
+            // Update navigation button states
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('opacity-50', 'pointer-events-none');
+
+            if (isLastSlide) {
+                // On slide 22: replace "النهاية" with infinity symbol ∞
+                nextBtnText.textContent = "∞ مالانهاية";
+                nextBtnIcon.textContent = "💗";
+            } else if (isSlide21) {
+                // On slide 21: clickable "النهاية 💗" button that goes to slide 22
+                nextBtnText.textContent = "النهاية 💗";
+                nextBtnIcon.textContent = "✨";
+            } else {
+                nextBtnText.textContent = "اللي بعده";
+                nextBtnIcon.textContent = "←";
+            }
+
+            if (slide.isFinaleCard) {
+                container.innerHTML = `
+                    <article class="glass-card rounded-3xl p-6 sm:p-10 slide-enter text-center relative overflow-hidden flex flex-col items-center justify-center min-h-[360px]">
+                        <div class="absolute -top-16 -right-16 w-44 h-44 bg-blush-300/20 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-16 -left-16 w-44 h-44 bg-champagne-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="text-5xl sm:text-6xl mb-5 soft-pulse" aria-hidden="true">💗🫂∞</div>
+
+                        <p class="text-2xl sm:text-4xl font-extrabold text-gold-rose leading-relaxed max-w-xl mb-6 font-cairo">
+                            ${slide.arabicMessage}
+                        </p>
+
+                        <p class="text-lg sm:text-2xl font-bold text-blush-200 leading-relaxed max-w-lg mb-8" dir="ltr">
+                            ${slide.englishMessage}
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
+                            <button
+                                onclick="triggerCelebration()"
+                                class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-l from-blush-300 to-rosegold-400 text-navy-950 font-extrabold text-sm shadow-lg shadow-blush-300/20 hover:brightness-105 active:scale-95 transition-all cursor-pointer"
+                            >
+                                قلوب واحتفال لـ اللوزه 💗🎉
+                            </button>
+                            <button
+                                onclick="replayMemories()"
+                                class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-navy-800/90 border border-champagne-400/40 text-champagne-300 font-bold text-sm hover:bg-navy-700 active:scale-95 transition-all cursor-pointer"
+                            >
+                                نعيد من الأول؟ 🔄✨
+                            </button>
+                        </div>
+                    </article>
+                `;
+                triggerCelebration();
+                return;
+            }
+
+            // Grid layout for 1, 2, 3, or 5 images
+            let gridClass = "grid-cols-1 max-w-sm mx-auto w-full";
+            if (slide.images.length === 2) {
+                gridClass = "grid-cols-2 gap-3";
+            } else if (slide.images.length === 3) {
+                gridClass = "grid-cols-2 sm:grid-cols-3 gap-3";
+            } else if (slide.images.length >= 4) {
+                gridClass = "grid-cols-2 sm:grid-cols-3 gap-3";
+            }
+
+            const imagesHtml = slide.images.map((imgName, idx) => {
+                const tilt = idx % 2 === 0 ? '-1.2deg' : '1.2deg';
+                return `
+                    <div class="polaroid-frame flex flex-col items-center" style="transform: rotate(${tilt});">
+                        <div class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-navy-900 relative flex items-center justify-center">
+                            <img
+                                src="${imgName}"
+                                alt="Memory ${slide.id}"
+                                loading="lazy"
+                                decoding="async"
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+                            <div class="hidden absolute inset-0 flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 text-champagne-300 border border-rosegold-400/20 rounded-xl">
+                                <span class="text-3xl mb-2">📸</span>
+                                <span class="text-xs font-mono font-bold bg-navy-950/80 px-2.5 py-1 rounded-lg border border-rosegold-400/35 text-blush-200" dir="ltr">${imgName}</span>
+                                <span class="text-[10px] text-white/55 mt-1.5 leading-tight">ضعي الصورة بنفس الاسم في نفس الفولدر</span>
+                            </div>
+                        </div>
+                        <span class="text-navy-900/75 text-[11px] font-bold mt-2 tracking-wide">
+                            ${isSlide21 ? 'قمر القمر 🌙💗' : '💗✨'}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            const topFinaleBanner = isSlide21 ? `
+                <div class="mb-5 text-center px-2">
+                    <p class="text-sm sm:text-lg font-extrabold text-gold-rose leading-relaxed" dir="ltr">
+                        I love you, LOZAAAAAAA. ❤️ A new year begins with us together, and I hope every year to come finds us side by side, always and forever. ❤️
+                    </p>
+                </div>
+            ` : '';
+
+            // Slide 21 celebration & replay actions
+            const slide21Actions = isSlide21 ? `
+                <div class="mt-5 pt-4 border-t border-rosegold-400/20 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button
+                        onclick="triggerCelebration()"
+                        class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-l from-blush-300 to-rosegold-400 text-navy-950 font-extrabold text-sm shadow-lg shadow-blush-300/20 hover:brightness-105 active:scale-95 transition-all cursor-pointer"
+                    >
+                        قلوب واحتفال لـ اللوزه 💗🎉
+                    </button>
+                    <button
+                        onclick="replayMemories()"
+                        class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-navy-800/90 border border-champagne-400/40 text-champagne-300 font-bold text-sm hover:bg-navy-700 active:scale-95 transition-all cursor-pointer"
+                    >
+                        نعيد من الأول؟ 🔄✨
+                    </button>
+                </div>
+            ` : '';
+
+            container.innerHTML = `
+                <article class="glass-card rounded-3xl p-4 sm:p-6 slide-enter">
+                    ${topFinaleBanner}
+
+                    <!-- Photos -->
+                    <div class="grid ${gridClass} mb-5">
+                        ${imagesHtml}
+                    </div>
+
+                    <!-- Exact Arabic Caption -->
+                    <div class="bg-navy-950/60 border border-rosegold-400/25 rounded-2xl p-4 sm:p-5 max-h-60 overflow-y-auto caption-scroll">
+                        <p class="text-white/95 text-sm sm:text-base leading-loose whitespace-pre-line font-cairo">
+                            ${slide.caption}
+                        </p>
+                    </div>
+
+                    ${slide21Actions}
+                </article>
+            `;
+
+            if (isSlide21) {
+                triggerCelebration();
+            }
+        }
+
+        /**
+         * Touch Swipe Support for iPhone / Mobile
+         */
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const slideContainer = document.getElementById('slide-container');
+
+        slideContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        slideContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchEndX - touchStartX;
+            if (Math.abs(diff) > 55) {
+                // In RTL: swipe right -> next slide, swipe left -> previous slide
+                if (diff > 0) {
+                    changeSlide(1);
+                } else {
+                    changeSlide(-1);
+                }
+            }
+        }, { passive: true });
+
+        /**
+         * Twinkling Stars, Floating Gold Sparkles & Hearts Celebration Canvas (optimized)
+         */
+        const canvas = document.getElementById('sparkles-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function initStars() {
+            stars = [];
+            const count = Math.min(45, Math.floor((canvas.width * canvas.height) / 22000));
+            const colors = ['#f3d58d', '#f7d6e0', '#e5b3a3', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.6 + 0.4,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 0.015 + 0.005,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+        initStars();
+
+        function triggerCelebration() {
+            const colors = ['#f3d58d', '#f7d6e0', '#e5b3a3', '#ffffff', '#f2b8cb'];
+            for (let i = 0; i < 40; i++) {
+                const isHeart = Math.random() > 0.55;
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+                    y: canvas.height / 2 + (Math.random() - 0.5) * 80,
+                    vx: (Math.random() - 0.5) * 7,
+                    vy: Math.random() * -7 - 2,
+                    size: isHeart ? Math.random() * 12 + 12 : Math.random() * 6 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    gravity: 0.14,
+                    alpha: 1,
+                    isHeart,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.14
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Twinkling stars
+            for (const s of stars) {
+                s.phase += s.speed;
+                const opacity = (Math.sin(s.phase) + 1) / 2 * 0.7 + 0.15;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = s.color;
+                ctx.globalAlpha = opacity;
+                ctx.fill();
+            }
+
+            // Gold sparkles & floating hearts
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotSpeed;
+                p.alpha -= 0.01;
+
+                if (p.alpha <= 0 || p.y > canvas.height + 30) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.translate(p.x, p.y);
+                if (p.isHeart) {
+                    ctx.font = `${p.size}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.fillText('💗', 0, 0);
+                } else {
+                    ctx.rotate(p.rotation);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                }
+                ctx.restore();
+            }
+
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function () {
+            animate();
+        };
+    </script>
+</body>
+</html>
